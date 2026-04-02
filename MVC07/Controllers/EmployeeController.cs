@@ -2,6 +2,8 @@
 using MVC07.Models;
 using MVC07.Repositories;
 using MVC07.Services;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace MVC07.Controllers
 {
@@ -54,6 +56,15 @@ namespace MVC07.Controllers
         {
             var emp = _unit.Employees.FirstOrDefault(e => e.Id == id);
             return View(emp);
+        }
+        #endregion
+
+        #region Security Module
+
+        [Authorize]
+        public IActionResult Secure()
+        {
+            return View();
         }
         #endregion
 
