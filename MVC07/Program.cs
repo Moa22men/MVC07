@@ -1,3 +1,5 @@
+using MVC07.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -24,6 +26,10 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
+
+#region Unit of Work
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+#endregion
 
 
 app.Run();
