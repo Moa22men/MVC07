@@ -48,5 +48,14 @@ namespace MVC07.Controllers
         }
         #endregion
 
+        #region Refactor Details Action
+
+        public IActionResult Details(int id)
+        {
+            var emp = _unit.Employees.FirstOrDefault(e => e.Id == id);
+            return View(emp);
+        }
+        #endregion
+
     }
 }
