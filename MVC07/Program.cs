@@ -1,4 +1,5 @@
 using MVC07.Repositories;
+using MVC07.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,5 +32,9 @@ app.MapControllerRoute(
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 #endregion
 
+
+#region Attachment Service
+builder.Services.AddScoped<Attachment_Service>();
+#endregion
 
 app.Run();
