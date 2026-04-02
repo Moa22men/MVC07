@@ -1,5 +1,7 @@
 using MVC07.Repositories;
 using MVC07.Services;
+using MVC07.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,6 +37,11 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 #region Attachment Service
 builder.Services.AddScoped<Attachment_Service>();
+#endregion
+
+#region DbContext
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer("Server=.;Database=EmployeeDB;Trusted_Connection=True;"));
 #endregion
 
 app.Run();
